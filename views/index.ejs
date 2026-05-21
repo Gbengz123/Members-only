@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Posts</title>
+</head>
+<body>
+
+  <h1>Posts</h1>
+  <h2>Welcome <%= user.fname %><% if (user.is_member) {%>, you are a club house member<%} %></h2>
+  <% if(!user.is_member) {%>
+    <form action="/join" method="get"><button type="submit">Join the club</button></form>
+  <%} %>
+  <form action="/post/add" method="get"><button type="submit">Add post</button></form>
+  <form action="/logout" method="post"><button type="submit">Logout</button></form>
+
+  <% posts.forEach(post => { %>
+    <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+        <h2><%= post.title %></h2>
+        <p><%= post.content %></p>
+        <small style="display: block;">
+          author:
+          <%= user.is_member
+            ? (post.author === user.fname ? 'you' : post.author)
+            : 'anonymous'
+          %>
+        </small>
+        <small>
+            <%= new Date(post.created_at).toLocaleString() %>
+        </small>
+        <% if(user.is_admin) {%>
+          <form action="/post/delete/<%= post.id %>?_method=DELETE" method="POST">
+            <button type="submit">Delete</button>
+          </form>
+        <%} %>
+    </div>
+  <% }) %>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>join the club house</h1>
+  <% if (errors && errors.length > 0) { %>
+    <div class="errors">
+      <ul>
+        <% errors.forEach(error => { %>
+          <li style="color: red;"><%= error.msg %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+  <form action="/join" method="post">
+    <label for="access-code" style="display: block;">Access code:</label>
+    <input type="password" name="access_code" id="access-code" required>
+    <button type="submit">Join</button>
+  </form>
+</body>
+</html>

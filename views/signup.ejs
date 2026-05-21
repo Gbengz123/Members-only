@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+</head>
+<body>
+
+  <h1>Create Account</h1>
+
+  <form action="/sign-up" method="POST">
+
+    <label>First Name</label>
+    <% if (errors?.first_name) { %>
+      <p style="color:red;"><%= errors.first_name %></p>
+    <% } %>
+    <br>
+    <input type="text" name="first_name" value="<%= oldInput?.first_name || '' %>" required>
+    <br><br>
+
+    <label>Last Name</label>
+    <% if (errors?.last_name) { %>
+      <p style="color:red;"><%= errors.last_name %></p>
+    <% } %>
+    <br>
+    <input type="text" name="last_name" value="<%= oldInput?.last_name || '' %>" required>
+    <br><br>
+
+    <label>Email</label>
+    <% if (errors?.email) { %>
+      <p style="color:red;"><%= errors.email %></p>
+    <% } %>
+    <br>
+    <input type="email" name="email" value="<%= oldInput?.email || '' %>" required>
+    <br><br>
+
+    <div>
+      <label for="is_admin">
+        <input
+          type="checkbox"
+          id="is_admin"
+          name="is_admin"
+          value="true"
+        />
+        Is Admin
+      </label>
+    </div>
+    <br>
+
+    <label>Password</label>
+    <% if (errors?.password) { %>
+      <p style="color:red;"><%= errors.password %></p>
+    <% } %>
+    <br>
+    <input type="password" name="password" required>
+    <br><br>
+
+    <label>Confirm Password</label>
+    <% if (errors?.confirm_password) { %>
+      <p style="color:red;"><%= errors.confirm_password %></p>
+    <% } %>
+    <br>
+    <input type="password" name="confirm_password" required>
+    <br><br>
+
+    <button type="submit">Sign Up</button>
+
+  </form>
+
+</body>
+</html>
+
+
